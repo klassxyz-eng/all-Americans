@@ -21,7 +21,7 @@ export async function GET(
         } catch {
             adminClient = supabase
         }
-        
+
         const { data, error } = await adminClient
             .from("products")
             .select(
@@ -38,9 +38,9 @@ export async function GET(
         return NextResponse.json({ product: data })
     } catch (err: any) {
         console.error("Unexpected error in GET product:", err)
-        return NextResponse.json({ 
+        return NextResponse.json({
             error: "Failed to fetch product",
-            details: err.message 
+            details: err.message
         }, { status: 500 })
     }
 }
@@ -136,7 +136,7 @@ export async function PUT(
         } catch {
             adminClient = supabase
         }
-        
+
         const { data, error } = await adminClient
             .from("products")
             .update(patch)
@@ -156,9 +156,9 @@ export async function PUT(
         return NextResponse.json({ id: data.id })
     } catch (err: any) {
         console.error("Unexpected error in PUT product:", err)
-        return NextResponse.json({ 
+        return NextResponse.json({
             error: "Failed to update product",
-            details: err.message 
+            details: err.message
         }, { status: 500 })
     }
 }
@@ -219,9 +219,9 @@ export async function DELETE(
         return NextResponse.json({ ok: true })
     } catch (err: any) {
         console.error("Unexpected error in DELETE product:", err)
-        return NextResponse.json({ 
+        return NextResponse.json({
             error: "Failed to delete product",
-            details: err.message 
+            details: err.message
         }, { status: 500 })
     }
 }

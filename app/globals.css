@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
+    --primary: 0 0% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 0 0% 10%;
+    --radius: 0.5rem;
+
+    /* Luxury custom properties */
+    --luxury-gold: #C9A962;
+    --luxury-cream: #FAF7F2;
+    --luxury-charcoal: #1A1A1A;
+  }
+
+  body.dark {
+    --background: 220 13% 11%;
+    --foreground: 210 20% 92%;
+    --card: 220 13% 14%;
+    --card-foreground: 210 20% 92%;
+    --popover: 220 13% 14%;
+    --popover-foreground: 210 20% 92%;
+    --primary: 210 20% 92%;
+    --primary-foreground: 220 13% 11%;
+    --secondary: 220 10% 20%;
+    --secondary-foreground: 210 20% 92%;
+    --muted: 220 10% 18%;
+    --muted-foreground: 215 12% 70%;
+    --accent: 220 10% 20%;
+    --accent-foreground: 210 20% 92%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 10% 24%;
+    --input: 220 10% 24%;
+    --ring: 215 12% 70%;
+
+    --luxury-cream: #151313;
+    --luxury-charcoal: #101114;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: clip;
+  }
+
+  body.theme-transition,
+  body.theme-transition *,
+  body.theme-transition *::before,
+  body.theme-transition *::after {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 250ms;
+    transition-timing-function: ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body,
+    body *,
+    body *::before,
+    body *::after {
+      transition: none !important;
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .font-serif-display {
+    font-family: var(--font-playfair), Georgia, serif;
+  }
+
+  /* Hide scrollbar but allow scroll */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Luxury text gradient */
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-[#C9A962] via-[#E8D5A3] to-[#C9A962] bg-clip-text text-transparent;
+  }
+
+  /* Glass effect */
+  .glass {
+    @apply bg-background/80 backdrop-blur-md;
+  }
+
+  .theme-icon--sun {
+    display: inline-block;
+  }
+
+  .theme-icon--moon {
+    display: none;
+  }
+
+  body.dark .theme-icon--sun {
+    display: none;
+  }
+
+  body.dark .theme-icon--moon {
+    display: inline-block;
+  }
+
+  /* Hover image zoom */
+  .hover-zoom {
+    @apply transition-transform duration-500 ease-out;
+  }
+
+  .hover-zoom:hover {
+    @apply scale-105;
+  }
+
+  /* Product card image transition */
+  .product-image-primary {
+    @apply transition-opacity duration-300 ease-in-out;
+  }
+
+  .product-image-secondary {
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300 ease-in-out;
+  }
+
+  .group:hover .product-image-primary {
+    @apply opacity-0;
+  }
+
+  .group:hover .product-image-secondary {
+    @apply opacity-100;
+  }
+
+  /* Skeleton shimmer */
+  .skeleton {
+    @apply animate-shimmer bg-gradient-to-r from-muted via-muted/50 to-muted bg-[length:200%_100%];
+  }
+}
+
+/* Custom selection color */
+::selection {
+  @apply bg-primary text-primary-foreground;
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary;
+}
+
+/* Remove autofill background */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px hsl(var(--background)) inset;
+  -webkit-text-fill-color: hsl(var(--foreground));
+  transition: background-color 5000s ease-in-out 0s;
+}

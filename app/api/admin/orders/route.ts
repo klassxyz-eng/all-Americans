@@ -1,16 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { requireAdmin } from '@/lib/admin/requireAdmin'
+import { requireStaff } from '@/lib/admin/requireAdmin'
 
 export async function GET(request: NextRequest) {
   try {
     const supabase = await createClient()
     
-    // Verify admin access
-    const adminCheck = await requireAdmin(supabase)
-    if ("response" in adminCheck) {
-      return adminCheck.response
+    // Verify staff access with can_view_orders permission
+    const staffCheck = await requireStaff(supabase, 'can_view_orders')
+    if ("response" in staffCheck) {
+      return staffCheck.response
     }
 
     const { searchParams } = new URL(request.url)
@@ -40,6 +40,11 @@ export async function GET(request: NextRequest) {
           *
         )
       `)
+
+    // Scope non-admin staff to their assigned branch
+    if (staffCheck.profile.role !== 'admin' && staffCheck.profile.branch_id) {
+      query = query.eq('branch_id', staffCheck.profile.branch_id)
+    }
 
     // Apply filters
     if (status && status !== 'all') {
@@ -95,8 +100,8 @@ export async function PATCH(request: NextRequest) {
   try {
     const supabase = await createClient()
     
-    // Verify admin access
-    const adminCheck = await requireAdmin(supabase)
+    // Verify staff access with can_view_orders permission
+    const adminCheck = await requireStaff(supabase, 'can_view_orders')
     if ("response" in adminCheck) {
       return adminCheck.response
     }

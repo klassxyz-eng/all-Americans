@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { requireAdmin } from '@/lib/admin/requireAdmin'
+import { requireStaff } from '@/lib/admin/requireAdmin'
 
 export async function GET(
   _request: NextRequest,
@@ -9,7 +9,7 @@ export async function GET(
 ) {
   try {
     const supabase = await createClient()
-    const adminCheck = await requireAdmin(supabase)
+    const adminCheck = await requireStaff(supabase, 'can_view_orders')
     if ('response' in adminCheck) {
       return adminCheck.response
     }
@@ -49,7 +49,7 @@ export async function PATCH(
 ) {
   try {
     const supabase = await createClient()
-    const adminCheck = await requireAdmin(supabase)
+    const adminCheck = await requireStaff(supabase, 'can_view_orders')
     if ('response' in adminCheck) {
       return adminCheck.response
     }

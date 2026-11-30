@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server"
 
-import { requireAdmin } from "@/lib/admin/requireAdmin"
+import { requireStaff } from "@/lib/admin/requireAdmin"
 import { createClient } from "@/lib/supabase/server"
 import { createAdminClient } from "@/lib/supabase/admin"
 
@@ -9,7 +9,7 @@ export async function GET(
     { params }: { params: { id: string } }
 ) {
     const supabase = (await createClient()) as any
-    const admin = await requireAdmin(supabase)
+    const admin = await requireStaff(supabase, "can_manage_products")
     if ("response" in admin) return admin.response
 
     const { data, error } = await supabase
@@ -31,7 +31,7 @@ export async function POST(
     { params }: { params: { id: string } }
 ) {
     const supabase = (await createClient()) as any
-    const admin = await requireAdmin(supabase)
+    const admin = await requireStaff(supabase, "can_manage_products")
     if ("response" in admin) return admin.response
 
     const body = await request.json().catch(() => null)
@@ -141,10 +141,60 @@ export async function POST(
     const { data, error } = await adminClient
         .from("product_variants")
         .insert(rowsToInsert)
-        .select("id")
+        .select("id, stock_quantity, low_stock_threshold")
 
     if (error) {
         return NextResponse.json({ error: error.message }, { status: 500 })
+    }
+
+    // Automatically seed branch_inventory for the product's branch so it appears in Inventory & POS immediately
+    const { data: prodInfo } = await adminClient
+        .from("products")
+        .select("branch_id")
+        .eq("id", params.id)
+        .maybeSingle()
+
+    let targetBranchId: string | null = prodInfo?.branch_id || admin.profile.branch_id || null
+    if (!targetBranchId) {
+        const { data: defBranch } = await adminClient
+            .from("branches")
+            .select("id")
+            .eq("is_active", true)
+            .order("is_default", { ascending: false })
+            .limit(1)
+            .maybeSingle()
+        targetBranchId = defBranch?.id || null
+    }
+
+    if (targetBranchId && Array.isArray(data) && data.length > 0) {
+        await adminClient.from("branch_inventory").upsert(
+            data.map((v: any) => ({
+                branch_id: targetBranchId,
+                product_id: params.id,
+                variant_id: v.id,
+                quantity: Math.max(0, Number(v.stock_quantity || 0)),
+                low_stock_threshold: Number(v.low_stock_threshold ?? 5),
+            })),
+            { onConflict: "branch_id,variant_id" }
+        )
+
+        const initialMovements = data
+            .filter((v: any) => Number(v.stock_quantity || 0) > 0)
+            .map((v: any) => ({
+                branch_id: targetBranchId,
+                product_id: params.id,
+                variant_id: v.id,
+                movement_type: "stock_in",
+                quantity_change: Number(v.stock_quantity),
+                quantity_before: 0,
+                quantity_after: Number(v.stock_quantity),
+                note: "Initial stock on product creation",
+                created_by: admin.user.id,
+            }))
+
+        if (initialMovements.length > 0) {
+            await adminClient.from("inventory_movements").insert(initialMovements)
+        }
     }
 
     return NextResponse.json({ ids: data?.map((item: { id: string }) => item.id) || [] }, { status: 201 })

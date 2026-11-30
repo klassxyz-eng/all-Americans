@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server"
 
-import { requireAdmin } from "@/lib/admin/requireAdmin"
+import { requireStaff } from "@/lib/admin/requireAdmin"
 import { createClient } from "@/lib/supabase/server"
 import { createAdminClient } from "@/lib/supabase/admin"
 
@@ -9,7 +9,7 @@ export async function GET(
     { params }: { params: { id: string } }
 ) {
     const supabase = (await createClient()) as any
-    const admin = await requireAdmin(supabase)
+    const admin = await requireStaff(supabase, "can_manage_products")
     if ("response" in admin) return admin.response
 
     const { data, error } = await supabase
@@ -30,7 +30,7 @@ export async function POST(
     { params }: { params: { id: string } }
 ) {
     const supabase = (await createClient()) as any
-    const admin = await requireAdmin(supabase)
+    const admin = await requireStaff(supabase, "can_manage_products")
     if ("response" in admin) return admin.response
 
     const body = await request.json().catch(() => null)

@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { createClient } from "@/lib/supabase/server"
-import { requireAdmin } from "@/lib/admin/requireAdmin"
+import { createAdminClient } from "@/lib/supabase/admin"
+import { requireStaff } from "@/lib/admin/requireAdmin"
 
 const BUCKET_CONFIG = {
     banners: {
@@ -84,7 +85,9 @@ export async function POST(
         // Create server-side Supabase client
         const supabase = await createClient()
 
-        const adminCheck = await requireAdmin(supabase)
+        const requiredPerm =
+            uploadType === "products" ? "can_manage_products" : "can_manage_storefront"
+        const adminCheck = await requireStaff(supabase, requiredPerm)
         if ("response" in adminCheck) {
             return adminCheck.response
         }
@@ -96,8 +99,9 @@ export async function POST(
         const filename = `${config.prefix}_${timestamp}_${randomString}.${extension}`
         const path = `${config.path}/${filename}`
 
-        // Upload to Supabase Storage
-        const { error: uploadError } = await supabase.storage
+        // Upload to Supabase Storage using admin client so authorized Store Keepers can upload product images
+        const storageClient = createAdminClient()
+        const { error: uploadError } = await storageClient.storage
             .from(config.bucket)
             .upload(path, file, {
                 cacheControl: '3600',

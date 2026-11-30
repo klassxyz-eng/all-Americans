@@ -9,10 +9,15 @@ import { Mail } from "lucide-react";
 
 const footerLinks = {
     shop: [
-        { name: "New Arrivals", href: "/products?filter=new" },
-        { name: "Best Sellers", href: "/products?filter=bestsellers" },
-        { name: "Dresses", href: "/products?category=dresses" },
+        { name: "Shop All", href: "/products?category=shop" },
+        { name: "Shoes", href: "/products?category=shoes" },
+        { name: "Dresses", href: "/products?category=dress" },
         { name: "Tops", href: "/products?category=tops" },
+        { name: "Bottoms", href: "/products?category=bottoms" },
+        { name: "Jumpsuits", href: "/products?category=jumpsuit" },
+        { name: "Wedding", href: "/products?category=wedding-dresses" },
+        { name: "Bags", href: "/products?category=bags" },
+        { name: "Accessories", href: "/products?category=accessories" },
         { name: "Sale", href: "/products?filter=sale" },
     ],
     help: [

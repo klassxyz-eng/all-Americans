@@ -19,12 +19,16 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
                     title: "Browse",
                     links: [
                         { name: "Shop", href: "/products?category=shop" },
-                        { name: "All Products", href: "/products" },
                         { name: "New Arrivals", href: "/products?filter=new" },
+                        { name: "Shoes", href: "/products?category=shoes" },
                         { name: "Dresses", href: "/products?category=dress" },
-                        { name: "Jumpsuits", href: "/products?category=jumpsuit" },
+                        { name: "Tops", href: "/products?category=tops" },
                         { name: "Bottoms", href: "/products?category=bottoms" },
+                        { name: "Jumpsuits", href: "/products?category=jumpsuit" },
                         { name: "Wedding", href: "/products?category=wedding-dresses" },
+                        { name: "Bags", href: "/products?category=bags" },
+                        { name: "Accessories", href: "/products?category=accessories" },
+                        { name: "Sale", href: "/products?filter=sale" },
                     ],
                 },
                 {

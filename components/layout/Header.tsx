@@ -24,11 +24,16 @@ import { siteConfig } from "@/lib/site-config";
 
 
 const navLinks = [
-    { name: "New Arrivals", href: "/products?category=newarrivals" },
+    { name: "Shop", href: "/products?category=shop" },
+    { name: "Shoes", href: "/products?category=shoes" },
+    { name: "Dresses", href: "/products?category=dress" },
+    { name: "Tops", href: "/products?category=tops" },
     { name: "Bottoms", href: "/products?category=bottoms" },
     { name: "Jumpsuits", href: "/products?category=jumpsuit" },
     { name: "Wedding", href: "/products?category=wedding-dresses" },
-    { name: "Dresses", href: "/products?category=dress" },
+    { name: "Bags", href: "/products?category=bags" },
+    { name: "Accessories", href: "/products?category=accessories" },
+    { name: "Sale", href: "/products?filter=sale" },
 ];
 
 export function Header() {
@@ -93,12 +98,12 @@ export function Header() {
                         </Link>
 
                         {/* Desktop navigation */}
-                        <div className="hidden lg:flex items-center gap-8">
+                        <div className="hidden lg:flex items-center gap-4 xl:gap-5">
                             {navLinks.map((link) => (
                                 <Link
                                     key={link.name}
                                     href={link.href}
-                                    className="text-sm tracking-wider uppercase hover:text-muted-foreground transition-colors relative group"
+                                    className="text-xs xl:text-sm tracking-wider uppercase whitespace-nowrap hover:text-muted-foreground transition-colors relative group"
                                 >
                                     {link.name}
                                     <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-foreground transition-all duration-300 group-hover:w-full" />
@@ -107,7 +112,7 @@ export function Header() {
                         </div>
 
                         {/* Search bar - Desktop */}
-                        <div className="hidden lg:block flex-1 max-w-md mx-8">
+                        <div className="hidden xl:block flex-1 max-w-xs mx-4">
                             <SearchBar />
                         </div>
 
@@ -132,7 +137,7 @@ export function Header() {
                             {/* Search */}
                             <button
                                 onClick={() => setIsSearchOpen(!isSearchOpen)}
-                                className="p-2 hover:bg-accent rounded-full transition-colors lg:hidden"
+                                className="p-2 hover:bg-accent rounded-full transition-colors xl:hidden"
                                 aria-label="Search"
                             >
                                 <Search className="h-5 w-5" />

@@ -57,9 +57,15 @@ export function Header() {
                     : "bg-background"
                     }`}
             >
-                {/* Top banner */}
-                <div className="bg-luxury-charcoal text-white text-center py-2 text-xs tracking-widest">
-                    ALL AMERICAN BOUTIQUE • FREETOWN DELIVERY &amp; IN-STORE PICKUP AVAILABLE
+                {/* Top banner - concise on mobile, full on tablet/desktop */}
+                <div className="bg-luxury-charcoal text-white text-center px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs tracking-wider sm:tracking-widest whitespace-nowrap overflow-hidden text-ellipsis">
+                    <span className="sm:hidden">FREETOWN DELIVERY &amp; PICKUP</span>
+                    <span className="hidden sm:inline md:hidden">
+                        FREETOWN DELIVERY &amp; IN-STORE PICKUP
+                    </span>
+                    <span className="hidden md:inline">
+                        ALL AMERICAN BOUTIQUE • FREETOWN DELIVERY &amp; IN-STORE PICKUP AVAILABLE
+                    </span>
                 </div>
 
                 <nav className="container mx-auto px-4">

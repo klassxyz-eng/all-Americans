@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
     title: "About Us",
     description:
-        "Learn about All American Boutique — our story, mission, and commitment to luxury fashion for the modern woman. Located in Richmond, Virginia.",
+        "Learn about All American Boutique — our story, mission, and commitment to luxury fashion in Freetown, Sierra Leone (Goderich & Hill Cot).",
     alternates: {
         canonical: "https://allamericanboutique.com/about",
     },

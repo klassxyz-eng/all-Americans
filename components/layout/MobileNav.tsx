@@ -1,23 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ChevronRight } from "lucide-react";
-
+import { X, ChevronRight, Phone, MapPin } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 interface MobileNavProps {
     isOpen: boolean;
     onClose: () => void;
 }
-
-type NavLink = { name: string; href: string };
-
-type PublicCategory = {
-    id: string;
-    name: string;
-    slug: string;
-};
 
 export function MobileNav({ isOpen, onClose }: MobileNavProps) {
     const navSections = useMemo(
@@ -46,8 +38,8 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
                 {
                     title: "Help",
                     links: [
-                        { name: "About All American Boutique", href: "/about" },
-                        { name: "Shipping", href: "/shipping" },
+                        { name: "About Us", href: "/about" },
+                        { name: "Delivery & Pickup", href: "/shipping" },
                         { name: "Returns", href: "/returns" },
                         { name: "Privacy Policy", href: "/privacy" },
                     ],
@@ -75,39 +67,45 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
                         animate={{ x: 0 }}
                         exit={{ x: "-100%" }}
                         transition={{ type: "tween", duration: 0.3 }}
-                        className="fixed left-0 top-0 bottom-0 w-full max-w-sm bg-background z-50 overflow-y-auto"
+                        className="fixed left-0 top-0 bottom-0 w-[85vw] max-w-sm bg-background z-50 overflow-y-auto flex flex-col"
                     >
-                        {/* Header */}
-                        <div className="flex items-center justify-between p-4 border-b">
+                        {/* Header - compact logo instead of long wrapped text */}
+                        <div className="flex items-center justify-between px-4 py-3 border-b shrink-0">
                             <Link
                                 href="/"
                                 onClick={onClose}
-                                className="font-serif text-2xl tracking-[0.2em] font-semibold"
+                                className="flex items-center"
+                                aria-label={siteConfig.name}
                             >
-                                All American Boutique
+                                <img
+                                    src={siteConfig.logoPath}
+                                    alt={siteConfig.logoAlt}
+                                    className="h-10 w-auto object-contain"
+                                />
                             </Link>
                             <button
                                 onClick={onClose}
                                 className="p-2 hover:bg-accent rounded-full"
+                                aria-label="Close menu"
                             >
                                 <X className="h-6 w-6" />
                             </button>
                         </div>
 
                         {/* Navigation sections */}
-                        <div className="p-4 space-y-6">
+                        <div className="p-4 space-y-6 flex-1">
                             {navSections.map((section) => (
                                 <div key={section.title}>
-                                    <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-3">
+                                    <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-2">
                                         {section.title}
                                     </h3>
-                                    <ul className="space-y-1">
+                                    <ul className="space-y-0.5">
                                         {section.links.map((link) => (
                                             <li key={link.name}>
                                                 <Link
                                                     href={link.href}
                                                     onClick={onClose}
-                                                    className="flex items-center justify-between py-3 text-foreground hover:text-muted-foreground transition-colors"
+                                                    className="flex items-center justify-between py-2.5 text-sm sm:text-base text-foreground hover:text-muted-foreground transition-colors"
                                                 >
                                                     {link.name}
                                                     <ChevronRight className="h-4 w-4 text-muted-foreground" />
@@ -119,16 +117,18 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
                             ))}
                         </div>
 
-                        {/* Footer */}
-                        <div className="p-4 border-t mt-4">
-                            <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                                <a href="mailto:hello@klass.com" className="hover:text-foreground">
-                                    hello@klass.com
-                                </a>
-                                <span>|</span>
-                                <a href="tel:+1234567890" className="hover:text-foreground">
-                                    (123) 456-7890
-                                </a>
+                        {/* Footer - clean mobile contact info */}
+                        <div className="p-4 border-t bg-muted/30 shrink-0 space-y-2 text-xs text-muted-foreground">
+                            <a
+                                href="tel:+23280494633"
+                                className="flex items-center gap-2 hover:text-foreground font-medium"
+                            >
+                                <Phone className="h-3.5 w-3.5 shrink-0" />
+                                +232 80 494 633
+                            </a>
+                            <div className="flex items-center gap-2">
+                                <MapPin className="h-3.5 w-3.5 shrink-0" />
+                                <span>Goderich &amp; Hill Cot, Freetown</span>
                             </div>
                         </div>
                     </motion.div>

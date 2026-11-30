@@ -451,7 +451,7 @@ export default function TermsPage() {
                   <p>
                     You may opt-out of the Service at any time. Text the single keyword command{' '}
                     <span className="font-mono bg-neutral-100 px-2 py-1 rounded">STOP</span> to{' '}
-                    <span className="font-medium">804-399-5831</span> or click the unsubscribe link (where available) 
+                    <span className="font-medium">+232 80 494 633</span> or click the unsubscribe link (where available) 
                     in any text message to cancel. You'll receive a one-time opt-out confirmation text message. 
                     No further messages will be sent to your mobile device, unless initiated by you.
                   </p>
@@ -462,7 +462,7 @@ export default function TermsPage() {
                   <p>
                     For Service support or assistance, text{' '}
                     <span className="font-mono bg-neutral-100 px-2 py-1 rounded">HELP</span> to{' '}
-                    <span className="font-medium">804-399-5831</span> or email{' '}
+                    <span className="font-medium">+232 80 494 633</span> or email{' '}
                     <a href="mailto:info@allamericanboutique.com" className="text-primary-600 hover:text-primary-700 underline">
                       info@allamericanboutique.com
                     </a>.
@@ -486,7 +486,7 @@ export default function TermsPage() {
                 info@allamericanboutique.com
               </a>
               <p className="text-neutral-400 text-sm mt-6">
-                104 W. Broad Street, Richmond, Virginia 23234
+                Goderich &amp; Hill Cot, Freetown, Sierra Leone • +232 80 494 633
               </p>
             </div>
           </section>
